@@ -11,7 +11,7 @@ from app.database import Base
 class User(Base):
     __tablename__ = "users"
 
-    user_id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, primary_key=True)
 
     full_name = Column(String(100), nullable=False)
     email = Column(String(255), unique=True, nullable=False, index=True)
@@ -55,7 +55,7 @@ class User(Base):
 class Area(Base):
     __tablename__ = "areas"
 
-    area_id = Column(Integer, primary_key=True, index=True)
+    area_id = Column(Integer, primary_key=True)
 
     area_name = Column(String(100), nullable=False)
     city = Column(String(100), nullable=False)
@@ -84,9 +84,9 @@ class Area(Base):
 class Category(Base):
     __tablename__ = "categories"
 
-    category_id = Column(Integer, primary_key=True, index=True)
+    category_id = Column(Integer, primary_key=True)
 
-    category_name = Column(String(100), unique=True, nullable=False)
+    category_name = Column(String(100), nullable=False)
     description = Column(Text, nullable=True)
 
     is_active = Column(Boolean, default=True, nullable=False)
@@ -112,7 +112,7 @@ Index(
 class Complaint(Base):
     __tablename__ = "complaints"
 
-    complaint_id = Column(Integer, primary_key=True, index=True)
+    complaint_id = Column(Integer, primary_key=True)
 
     user_id = Column(Integer, ForeignKey("users.user_id", ondelete="RESTRICT"), nullable=False)
     category_id = Column(Integer, ForeignKey("categories.category_id", ondelete="RESTRICT"), nullable=False)
@@ -169,7 +169,7 @@ class Complaint(Base):
 class ComplaintHistory(Base):
     __tablename__ = "complaint_history"
 
-    history_id = Column(Integer, primary_key=True, index=True)
+    history_id = Column(Integer, primary_key=True)
 
     complaint_id = Column(
         Integer,
@@ -204,7 +204,7 @@ class ComplaintHistory(Base):
 class ComplaintMedia(Base):
     __tablename__ = "complaint_media"
 
-    media_id = Column(Integer, primary_key=True, index=True)
+    media_id = Column(Integer, primary_key=True)
 
     complaint_id = Column(
         Integer,
@@ -227,7 +227,7 @@ class ComplaintMedia(Base):
 class Vote(Base):
     __tablename__ = "votes"
 
-    vote_id = Column(Integer, primary_key=True, index=True)
+    vote_id = Column(Integer, primary_key=True)
 
     user_id = Column(
         Integer,
@@ -263,7 +263,7 @@ class Vote(Base):
 class ModeratorArea(Base):
     __tablename__ = "moderator_areas"
 
-    assignment_id = Column(Integer, primary_key=True, index=True)
+    assignment_id = Column(Integer, primary_key=True)
 
     moderator_id = Column(
         Integer,
