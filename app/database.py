@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     DB_HOST: str
     DB_PORT: int
     DB_NAME: str
+    SECRET_KEY: str
+    ALGORITHM: str = "HS256"
 
 
 settings = Settings()
@@ -35,13 +37,10 @@ SessionLocal = sessionmaker(
 
 Base = declarative_base()
 
-#test connection
-from sqlalchemy import text
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
 
-try:
-    with engine.connect() as connection:
-        connection.execute(text("SELECT 1"))
-        print("Database connected successfully!")
-
-except Exception as e:
-    print("Database connection failed:", e)
