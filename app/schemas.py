@@ -22,6 +22,15 @@ class UserUpdate(BaseModel):
     full_name: str | None = Field(default=None, min_length=2, max_length=100)
     phone: str | None = Field(default=None, max_length=20)
 
+class UserLogin(BaseModel):
+    email : EmailStr
+    password : str
+
+class Token(BaseModel):
+    access_token : str
+    token_type : str    
+
+
 class AreaCreate(BaseModel):
     area_name : str = Field(min_length=2, max_length=100)
     city: str = Field(min_length=2, max_length=100)
