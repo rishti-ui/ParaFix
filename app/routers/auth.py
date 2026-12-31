@@ -6,6 +6,7 @@ from app.model import User
 from app.schemas import UserCreate, UserResponse
 from app.utils.jwt import create_access_token
 from app.schemas import UserLogin, Token
+from app.utils.authentication import get_current_user
 
 
 router = APIRouter(
@@ -58,6 +59,9 @@ def login_user(login_request: UserLogin , db : Session = Depends(get_db)):
      )
 
      return {"access_token": access_token , "token_type": "bearer"} 
-          
 
+
+@router.get("/me", response_model=UserResponse)
+def read_current_user(current_user: User = Depends(get_current_user)):
+    return current_user
     
